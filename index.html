@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Designs by RAJ — residential and commercial interior and exterior design. Thoughtful spaces, considered details, and a design process shaped by your vision."
+    />
+    <meta name="theme-color" content="#faf9f7" />
+    <title>Designs by RAJ | Interior &amp; Exterior Design</title>
+    <link rel="preload" href="%BASE_URL%assets/raleway-regular.ttf" as="font" type="font/ttf" crossorigin />
+    <style>
+      @font-face {
+        font-family: Raleway;
+        src: url("%BASE_URL%assets/raleway-regular.ttf") format("truetype");
+        font-style: normal;
+        font-weight: 400;
+        font-display: swap;
+      }
+    </style>
+    <script>
+      // Restore clean URL after GitHub Pages 404.html redirect.
+      (function (l) {
+        if (l.search[1] === '/') {
+          var decoded = l.search
+            .slice(1)
+            .split('&')
+            .map(function (s) {
+              return s.replace(/~and~/g, '&');
+            })
+            .join('?');
+          window.history.replaceState(null, null, l.pathname.slice(0, -1) + decoded + l.hash);
+        }
+      })(window.location);
+    </script>
+  </head>
+  <body>
+    <noscript><p>JavaScript is required to use this website and interactive questionnaire.</p></noscript>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

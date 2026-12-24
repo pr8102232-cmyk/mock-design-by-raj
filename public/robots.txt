@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://pr8102232-cmyk.github.io/mock-design-by-raj/sitemap.xml
