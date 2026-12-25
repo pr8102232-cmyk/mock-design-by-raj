@@ -53,6 +53,9 @@ export default function Header() {
         <NavLink to="/" end onClick={(e) => handleNavClick(e, '/')}>
           Home
         </NavLink>
+        <NavLink to="/about" onClick={(e) => handleNavClick(e, '/about')}>
+          About
+        </NavLink>
         <NavLink to="/studio" onClick={(e) => handleNavClick(e, '/studio')}>
           Studio
         </NavLink>

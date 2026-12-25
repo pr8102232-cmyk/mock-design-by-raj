@@ -47,6 +47,21 @@ p{color:var(--soft)}
 .section-intro{display:grid;grid-template-columns:1.2fr .8fr;align-items:end;gap:2.5rem;margin-bottom:2.15rem}
 .section-intro p{max-width:34rem;font-size:1.08rem}
 
+/* About / Who We Are Section */
+.about-founder-section{border-bottom:1px solid var(--line);scroll-margin-top:1rem;padding-block:clamp(3.25rem,6vw,5.5rem)}
+.about-founder-intro{margin-bottom:clamp(1.75rem,3.5vw,2.75rem)}
+.about-founder-intro .kicker{margin-bottom:.75rem}
+.about-founder-intro h1,.about-founder-intro h2{font-size:clamp(2.5rem,5.2vw,4.6rem);letter-spacing:-.048em}
+.about-founder-story{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.75rem,4.5vw,4.5rem);padding-top:clamp(1.5rem,3vw,2.25rem);border-top:1px solid var(--line)}
+.about-founder-story p{font-size:1.06rem;line-height:1.78;max-width:36rem}
+.about-founder-meta{margin-top:clamp(1.75rem,3vw,2.4rem)}
+.about-founder-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1.25rem,3vw,2.5rem);margin-top:clamp(2.4rem,4.5vw,3.75rem);padding-top:1.6rem;border-top:1px solid var(--line)}
+.about-fact-label{font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--soft);margin:0 0 .45rem}
+.about-fact-value{font-size:1.08rem;color:var(--ink);line-height:1.4}
+.instagram-link{display:inline-flex;align-items:center;gap:.55rem;font-size:.94rem;letter-spacing:.035em;color:var(--ink);padding-bottom:.25rem;border-bottom:1px solid var(--ink);transition:opacity .18s ease}
+.instagram-link:hover{opacity:.7}
+.footer-instagram{display:inline-flex;align-items:center;gap:.45rem;margin-top:.15rem}
+
 /* Studio & Services Information */
 .about-section{scroll-margin-top:1rem}
 .services-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(1.25rem,2.6vw,2.5rem);margin-top:2.5rem}
@@ -118,8 +133,8 @@ figcaption a{border-bottom:1px solid var(--soft);white-space:nowrap}
 .motion-copy{max-width:29rem}
 .motion-copy p{margin-top:1rem;font-size:1.1rem}
 .motion-copy .kicker{margin-bottom:.75rem}
-.video-frame{max-width:640px;margin-inline:auto;width:100%;background:#d7ccbf}
-.video-frame video{aspect-ratio:4/5;object-fit:cover;background:#d7ccbf}
+.motion-frame{max-width:640px;margin:0 auto;width:100%;background:#d7ccbf}
+.motion-frame img{width:100%;aspect-ratio:988/1024;object-fit:cover;object-position:center;background:#d7ccbf}
 
 /* Virtual interior design — an editorial, four-step service overview. */
 .virtual-design{background:var(--paper);padding-block:clamp(3rem,5vw,4.75rem);border-bottom:1px solid var(--line);scroll-margin-top:1.5rem}
@@ -183,6 +198,9 @@ figcaption a{border-bottom:1px solid var(--soft);white-space:nowrap}
   .wip-stage,.wip-reverse{grid-template-columns:1fr;gap:1.5rem}
   .wip-reverse .wip-meta{order:1}.wip-reverse .wip-figure{order:2}
   .virtual-header{grid-template-columns:1fr;gap:1.75rem}
+  .about-founder-story{grid-template-columns:1fr;gap:1.15rem}
+  .about-founder-story p{max-width:none}
+  .about-founder-facts{grid-template-columns:repeat(3,minmax(0,1fr))}
   .site-footer-grid{grid-template-columns:1fr 1fr}
   .footer-brand-col{grid-column:1 / -1}
 }
@@ -198,8 +216,9 @@ figcaption a{border-bottom:1px solid var(--soft);white-space:nowrap}
   .detail-grid{grid-template-columns:1fr 1fr;gap:.85rem}
   .centered{text-align:left;margin-bottom:1.75rem}.centered p{margin-left:0}
   .wip-note{text-align:left}
-  .motion-inner{grid-template-columns:1fr;gap:1.75rem}.video-frame{max-width:100%}
+  .motion-inner{grid-template-columns:1fr;gap:1.75rem}.motion-frame{max-width:100%}
   .virtual-intro,.virtual-steps-title,.virtual-cta{text-align:left}.virtual-steps{gap:1.35rem}.virtual-steps h4 span{display:inline-block;margin:0 .55rem 0 0}
+  .about-founder-facts{grid-template-columns:1fr;gap:1.15rem}
   .site-footer-grid{grid-template-columns:1fr;gap:2rem}
   .site-footer-bottom{flex-direction:column;align-items:flex-start}
   figcaption{font-size:.84rem}.concept-board figcaption{align-items:flex-start}

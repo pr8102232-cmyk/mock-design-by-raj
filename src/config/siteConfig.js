@@ -13,6 +13,11 @@ export const CONTACT = {
   phoneHref: 'tel:+19802539070',
 };
 
+export const INSTAGRAM = {
+  handle: '@designsbyrajal',
+  url: 'https://www.instagram.com/designsbyrajal/',
+};
+
 export const CREDIT = {
   label: 'Created & maintained by',
   name: 'Fuzz Valley',

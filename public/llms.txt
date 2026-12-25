@@ -1,0 +1,40 @@
+# Designs by RAJ
+
+> Designs by RAJ is a residential and commercial interior and exterior design studio in Charlotte, NC. The studio creates layered, livable spaces guided by proportion, texture, and calm.
+
+Base URL: https://pr8102232-cmyk.github.io/mock-design-by-raj/
+
+Designs by RAJ is led by RAJ, who began practicing interior design full time in 2018 after studying at New York's Institute of Art and Design. The studio works on full-service interiors, renovations and new builds, furnishings and styling, exterior and commercial spaces, and virtual interior design.
+
+Every project starts with the project questionnaire. After that, clients can book a complimentary 15-minute phone discovery call, or an in-person initial design consultation for $350, up to 90 minutes. If the client engages Designs by RAJ within 30 days, 50% of the consultation fee is credited toward the design fee.
+
+This website is a JavaScript application. Use this file for the studio overview, then open the linked pages for the current human-readable versions.
+
+## Pages
+
+- [Home](https://pr8102232-cmyk.github.io/mock-design-by-raj/): Studio introduction, services, selected interiors, current living room work, fountain image, and virtual design overview.
+- [About](https://pr8102232-cmyk.github.io/mock-design-by-raj/about): Who the studio is, RAJ's background, Charlotte location, and practice since 2018.
+- [Studio](https://pr8102232-cmyk.github.io/mock-design-by-raj/studio): Design philosophy, four service areas, consultation process, and selected aesthetic images.
+- [Work in progress](https://pr8102232-cmyk.github.io/mock-design-by-raj/work-in-progress): Current double-height living room, shown from the existing space through concept board and working visualization.
+- [Virtual interior design](https://pr8102232-cmyk.github.io/mock-design-by-raj/virtual-design): Remote design service with inspiration, room photos and measurements, two concepts, and purchasing links.
+- [Project questionnaire](https://pr8102232-cmyk.github.io/mock-design-by-raj/inquire): Inquiry form for project type, spaces, style, budget, timeline, and preferred next step.
+
+## Services
+
+- Full-service interior design: space planning, material palettes, furnishings, custom millwork, and final styling.
+- Renovations and new builds: finishes, lighting, fireplaces, cabinetry, and spatial flow with the client's builder or contractor.
+- Furnishings, lighting, and styling: furniture layouts, lighting, textiles, and finishing details.
+- Exterior and commercial spaces: outdoor living areas and commercial interiors aligned with the home or brand.
+- Virtual interior design: personalized concepts prepared from inspiration images, photographs, and measurements, with shopping links to the selected pieces.
+
+## Contact
+
+- Studio: Charlotte, NC 28277
+- Phone: (980) 253-9070
+- Instagram: https://www.instagram.com/designsbyrajal/
+
+## Optional
+
+- [Privacy policy](https://pr8102232-cmyk.github.io/mock-design-by-raj/privacy-policy): How inquiry information is collected and used.
+- [Terms of service](https://pr8102232-cmyk.github.io/mock-design-by-raj/terms-of-service): Website use terms.
+- [XML sitemap](https://pr8102232-cmyk.github.io/mock-design-by-raj/sitemap.xml): Full list of public pages.
