@@ -39,6 +39,7 @@
 .review-details dt{font-size:.9rem;color:var(--soft)}
 .review-details dd{margin:0 0 .85rem;overflow-wrap:anywhere;border-bottom:1px solid #eee9e3;padding-bottom:.75rem}
 .preview-note,.form-status{background:#eee9e3;padding:1rem;margin-top:1rem;font-size:.93rem}
+.hp-field{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
 .form-actions button:disabled{opacity:.55;cursor:not-allowed}
 @media(max-width:780px){
   .inquiry-layout{grid-template-columns:1fr}

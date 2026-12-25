@@ -30,11 +30,11 @@ export default function PrivacyPolicyPage() {
         </section>
 
         <section>
-          <h2>3. Preview &amp; form submission</h2>
+          <h2>3. Form submission</h2>
           <p>
-            When this website is viewed in preview mode, questionnaire submissions are not
-            transmitted or stored on any server. Once the production submission endpoint is enabled,
-            data will be processed securely in accordance with applicable privacy standards.
+            When you complete the project questionnaire, the details you submit are sent by email to
+            the studio so we can review your inquiry and respond. The form is delivered through
+            FormSubmit, which transmits the message to the studio inbox.
           </p>
         </section>
 

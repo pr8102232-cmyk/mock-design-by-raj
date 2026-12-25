@@ -1,7 +1,8 @@
-// Production setup: replace the empty string with your approved HTTPS or
-// same-origin API endpoint to receive inquiry JSON POST requests.
-// Leaving this empty keeps the questionnaire in safe preview mode.
-export const INQUIRY_ENDPOINT = '';
+// Questionnaire submissions are emailed to this inbox through FormSubmit.
+// The first live submission sends a confirmation email to this address.
+// Open that email and confirm it before later inquiries will arrive.
+export const INQUIRY_EMAIL = 'submission.firststep@gmail.com';
+export const INQUIRY_ENDPOINT = `https://formsubmit.co/ajax/${INQUIRY_EMAIL}`;
 
 export const BRAND_NAME = 'Designs by RAJ';
 export const ASSET_BASE = `${import.meta.env.BASE_URL}assets`;

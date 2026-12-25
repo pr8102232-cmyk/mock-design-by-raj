@@ -1,6 +1,6 @@
 import { Fragment, useEffect, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { ASSET_BASE, BRAND_NAME, INQUIRY_ENDPOINT } from '../config/siteConfig';
+import { ASSET_BASE, BRAND_NAME, INQUIRY_EMAIL, INQUIRY_ENDPOINT } from '../config/siteConfig';
 
 const STEP_TITLES = [
   'About you',
@@ -65,6 +65,7 @@ export default function InquiryPage() {
   const [status, setStatus] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [honeypot, setHoneypot] = useState('');
 
   const formRef = useRef(null);
   const cardRef = useRef(null);
@@ -145,6 +146,22 @@ export default function InquiryPage() {
     return payload;
   }
 
+  function validateAllSteps() {
+    for (let index = 0; index < STEP_TITLES.length - 1; index += 1) {
+      const section = formRef.current?.querySelector(`[data-step="${index}"]`);
+      if (!section) continue;
+      const fields = section.querySelectorAll('input, select, textarea');
+      for (const el of fields) {
+        if (!el.checkValidity()) {
+          setStep(index);
+          window.setTimeout(() => el.reportValidity(), 0);
+          return false;
+        }
+      }
+    }
+    return true;
+  }
+
   async function handleSubmit(event) {
     event.preventDefault();
     const isReview = step === STEP_TITLES.length - 1;
@@ -153,28 +170,50 @@ export default function InquiryPage() {
       return;
     }
     if (submitting) return;
+    if (honeypot) return;
+    if (!validateAllSteps()) return;
 
     const payload = buildPayload();
-
-    if (!INQUIRY_ENDPOINT) {
-      setStatus('Preview complete. No personal information was submitted or stored.');
-      return;
+    const emailPayload = {};
+    for (const [key, value] of Object.entries(payload)) {
+      emailPayload[key] = Array.isArray(value) ? value.join(', ') : value;
     }
+    emailPayload._subject = `New ${BRAND_NAME} project inquiry from ${payload['Full name'] || 'website visitor'}`;
+    emailPayload._replyto = payload['Email address'] || '';
+    emailPayload._template = 'table';
+    emailPayload._captcha = 'false';
 
     setSubmitting(true);
-    setStatus('');
+    setStatus('Sending your inquiry…');
     try {
       const response = await fetch(INQUIRY_ENDPOINT, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload),
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify(emailPayload),
       });
-      if (!response.ok) throw new Error('Submission failed');
-      setStatus(`Thank you for your inquiry. ${BRAND_NAME} will be in touch.`);
-      setFormData(INITIAL_DATA);
+      const result = await response.json().catch(() => ({}));
+      const accepted = result.success === true || result.success === 'true';
+      if (!response.ok || !accepted) {
+        throw new Error(result.message || 'Submission failed');
+      }
       setSubmitted(true);
-    } catch {
-      setStatus('Your inquiry could not be sent. Please try again.');
+      setStatus(
+        `Details received and sent to ${INQUIRY_EMAIL}. ${BRAND_NAME} will be in touch.`
+      );
+      cardRef.current?.scrollIntoView({ block: 'start', behavior: 'instant' });
+    } catch (error) {
+      const message = String(error?.message || '');
+      if (/activat|confirm/i.test(message)) {
+        setStatus(
+          `FormSubmit sent an activation email to ${INQUIRY_EMAIL}. Open that inbox, click Activate Form, then submit this questionnaire again.`
+        );
+      } else {
+        setStatus('Your inquiry could not be sent. Please try again.');
+      }
+      cardRef.current?.scrollIntoView({ block: 'start', behavior: 'instant' });
     } finally {
       setSubmitting(false);
     }
@@ -193,6 +232,17 @@ export default function InquiryPage() {
       <div className="inquiry-layout">
         <div className="form-card" ref={cardRef}>
           <form ref={formRef} onSubmit={handleSubmit} noValidate>
+            <label className="hp-field" aria-hidden="true">
+              Company
+              <input
+                type="text"
+                name="company"
+                tabIndex={-1}
+                autoComplete="off"
+                value={honeypot}
+                onChange={(e) => setHoneypot(e.target.value)}
+              />
+            </label>
             <div className="step-meta">
               <span>{isReview ? 'Review' : `Step ${step + 1} of 5`}</span>
               <span>{STEP_TITLES[step]}</span>
@@ -507,24 +557,21 @@ export default function InquiryPage() {
             {isReview && (
               <section className="form-step review-step" data-step="5">
                 <h2 tabIndex={-1} ref={headingRef}>
-                  Review your inquiry
+                  {submitted ? 'Inquiry received' : 'Review your inquiry'}
                 </h2>
-                <p>Check your details before moving forward.</p>
-                {!submitted && (
-                  <dl className="review-details">
-                    {reviewEntries.map(([name, value]) => (
-                      <Fragment key={name}>
-                        <dt>{name}</dt>
-                        <dd>{Array.isArray(value) ? value.join(', ') : value}</dd>
-                      </Fragment>
-                    ))}
-                  </dl>
-                )}
-                {!INQUIRY_ENDPOINT && (
-                  <p className="preview-note">
-                    This is a private website preview. No inquiry will be sent or saved.
-                  </p>
-                )}
+                <p>
+                  {submitted
+                    ? `Your questionnaire details were received and sent to ${INQUIRY_EMAIL}.`
+                    : 'Check your details before moving forward.'}
+                </p>
+                <dl className="review-details">
+                  {reviewEntries.map(([name, value]) => (
+                    <Fragment key={name}>
+                      <dt>{name}</dt>
+                      <dd>{Array.isArray(value) ? value.join(', ') : value}</dd>
+                    </Fragment>
+                  ))}
+                </dl>
               </section>
             )}
 
@@ -553,7 +600,7 @@ export default function InquiryPage() {
                   </button>
                 ) : (
                   <button className="button" id="send" type="submit" disabled={submitting}>
-                    {submitting ? 'Sending…' : INQUIRY_ENDPOINT ? 'Send inquiry' : 'Complete preview'}
+                    {submitting ? 'Sending…' : 'Complete review'}
                   </button>
                 )}
               </div>
